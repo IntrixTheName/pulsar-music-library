@@ -1,0 +1,224 @@
+# Library Health — official Pulsar module (built from modules/library-health/src).
+# A report of tag inconsistencies: spelling variants, mixed album tags, track
+# number gaps, missing artwork or ReplayGain, likely duplicates, scan problems
+# and leftover temporary files, plus reports of your own. It only changes tags
+# when you choose Quick Resolve on a finding.
+
+id = "library-health"
+name = "Library Health"
+version = "1.1.0"
+author = "Pulsar"
+description = "Finds tag inconsistencies, missing artwork and ReplayGain, likely duplicates and scan problems, and runs reports you define. Quick Resolve fixes spelling variants and mixed tags."
+api = 1
+min_pulsar = "0.5.0"
+main = "main.js"
+
+[[settings]]
+key = "run_after_scan"
+section = "General"
+type = "boolean"
+label = "Check after each scan"
+help = "Run the checks again when a library scan finishes. Otherwise they run when you press Run checks."
+default = true
+
+# ---- Values ----
+
+[[settings]]
+key = "check_variants"
+section = "Values"
+type = "boolean"
+label = "Spelling variants"
+help = "Values that differ only by case, spacing or punctuation, such as “feat.” and “Feat.”."
+default = true
+
+[[settings]]
+key = "variant_fields"
+section = "Values"
+type = "text"
+label = "Fields to compare"
+help = "The fields checked for spelling variants, separated by commas. Use the names shown in Library › Tags."
+default = "Artist, Album Artist, Album, Genre, Composer"
+
+[[settings]]
+key = "ignore_accents"
+section = "Values"
+type = "boolean"
+label = "Ignore accents"
+help = "Also treat values that differ only by accents (“Beyoncé” and “Beyonce”) as variants."
+default = false
+
+[[settings]]
+key = "check_whitespace"
+section = "Values"
+type = "boolean"
+label = "Extra spaces"
+help = "Values that start or end with spaces."
+default = true
+
+[[settings]]
+key = "check_empty"
+section = "Values"
+type = "boolean"
+label = "Empty values"
+help = "Fields that are present but empty."
+default = true
+
+[[settings]]
+key = "check_required"
+section = "Values"
+type = "boolean"
+label = "Required fields"
+help = "Tracks missing any of the fields listed below."
+default = true
+
+[[settings]]
+key = "required_fields"
+section = "Values"
+type = "text"
+label = "Required field list"
+help = "Fields every track should have, separated by commas. Use the names shown in Library › Tags."
+default = "Title, Artist, Album, Track Number"
+
+[[settings]]
+key = "check_lyrics_dup"
+section = "Values"
+type = "boolean"
+label = "Doubled lyrics"
+help = "Tracks whose lyrics hold the same lines twice, usually two copies in one tag. Pulsar shows tags as they are, so fix these in the file."
+default = true
+
+# ---- Albums ----
+
+[[settings]]
+key = "check_album_mixed"
+section = "Albums"
+type = "boolean"
+label = "Mixed tags"
+help = "Albums whose tracks disagree on the fields listed below, or on Album Artist."
+default = true
+
+[[settings]]
+key = "mixed_fields"
+section = "Albums"
+type = "text"
+label = "Mixed tags: fields to compare"
+help = "The fields that should agree within an album, separated by commas. Use the names shown in Library › Tags. Album Artist has its own rule and is always compared. Dismiss the albums where a split is fine."
+default = "Year, Genre"
+
+[[settings]]
+key = "check_album_split"
+section = "Albums"
+type = "boolean"
+label = "Split albums"
+help = "One album title that shows as several albums: split across folders, or across album artists in one folder."
+default = true
+
+[[settings]]
+key = "check_track_numbers"
+section = "Albums"
+type = "boolean"
+label = "Track number gaps"
+help = "Missing or repeated track numbers within a disc."
+default = true
+
+[[settings]]
+key = "check_track_total"
+section = "Albums"
+type = "boolean"
+label = "Track total"
+help = "A Track Total that doesn't match how many tracks of that disc are in the library."
+default = true
+
+# ---- Artwork ----
+
+[[settings]]
+key = "check_art_missing"
+section = "Artwork"
+type = "boolean"
+label = "Missing"
+help = "Albums without any artwork."
+default = true
+
+[[settings]]
+key = "check_art_mixed"
+section = "Artwork"
+type = "boolean"
+label = "Different within an album"
+help = "Albums whose tracks show different pictures."
+default = true
+
+# ---- Playback ----
+
+[[settings]]
+key = "check_replaygain"
+section = "Playback"
+type = "boolean"
+label = "No ReplayGain"
+help = "Albums with tracks that have no ReplayGain track gain."
+default = true
+
+[[settings]]
+key = "check_album_gain"
+section = "Playback"
+type = "boolean"
+label = "Partial album gain"
+help = "Albums where only some tracks have a ReplayGain album gain."
+default = true
+
+# ---- Files ----
+
+[[settings]]
+key = "check_duplicates"
+section = "Files"
+type = "boolean"
+label = "Likely duplicates"
+help = "Tracks with the same title and artist and nearly the same length. Based on tags only."
+default = true
+
+[[settings]]
+key = "duplicate_seconds"
+section = "Files"
+type = "number"
+label = "Duplicate length difference"
+help = "How far apart two lengths may be for the tracks to count as duplicates."
+default = 2
+min = 0
+max = 30
+step = 1
+unit = "s"
+
+[[settings]]
+key = "check_bitrate"
+section = "Files"
+type = "boolean"
+label = "Low bitrate"
+help = "Albums with tracks below the bitrate set below."
+default = true
+
+[[settings]]
+key = "min_bitrate"
+section = "Files"
+type = "number"
+label = "Lowest bitrate"
+help = "Tracks below this bitrate are reported."
+default = 128
+min = 8
+max = 1500
+step = 8
+unit = "kbit/s"
+
+[[settings]]
+key = "check_scan"
+section = "Files"
+type = "boolean"
+label = "Scan problems"
+help = "Files the last scan skipped or imported with a warning."
+default = true
+
+[[settings]]
+key = "check_leftovers"
+section = "Files"
+type = "boolean"
+label = "Leftover temporary files"
+help = "Temporary or backup copies left behind when a tag write was interrupted. Searching the folders can take a while, so this runs only when you press Run checks."
+default = true

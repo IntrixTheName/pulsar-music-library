@@ -1,0 +1,42 @@
+# Sync — official Pulsar module (built from modules/sync/src).
+# One-way copies of (part of) the library in other folders: a phone's card,
+# a USB drive, a folder another tool mirrors. Each sync profile selects
+# tracks, transforms the copies (tags, format, lyrics, artwork) and places
+# them with a path template; only what changed is copied again.
+
+id = "sync"
+name = "Sync"
+version = "1.0.0"
+author = "Pulsar"
+description = "Keep copies of your library, or parts of it, in other folders: converted, re-tagged and organized per profile. One-way: Pulsar is the source."
+api = 1
+min_pulsar = "0.5.0"
+main = "main.js"
+
+[[settings]]
+key = "ffmpeg_path"
+type = "text"
+label = "ffmpeg"
+help = "Full path of ffmpeg.exe, needed to convert formats. Pulsar doesn't include ffmpeg; download it from ffmpeg.org. Copying files as-is works without it. A custom format only offers the encoders this ffmpeg has."
+default = ""
+
+[[settings]]
+key = "threads"
+type = "number"
+label = "Parallel conversions"
+help = "How many files are copied or converted at once. 0: one less than the number of CPU cores."
+default = 0
+min = 0
+max = 32
+step = 1
+
+[[settings]]
+key = "removal_threshold"
+type = "number"
+label = "Preview removals above"
+help = "When a sync would delete more of the files it wrote than this, you see the list and confirm first. The first sync of a profile is always previewed."
+default = 20
+min = 0
+max = 100000
+step = 1
+unit = "files"

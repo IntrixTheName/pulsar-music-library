@@ -1,0 +1,55 @@
+# Artwork Manager — official Pulsar module (built from modules/artwork-manager/src).
+# Albums with missing, mixed or low-resolution artwork; embed, replace, remove,
+# retype and resize embedded pictures; save folder images.
+
+id = "artwork-manager"
+name = "Artwork Manager"
+version = "1.0.0"
+author = "Pulsar"
+description = "Find albums with missing, mixed or small artwork. Embed, replace, remove or resize covers and save folder images."
+api = 1
+min_pulsar = "0.5.0"
+main = "main.js"
+
+[[settings]]
+key = "low_res_px"
+type = "number"
+label = "Low resolution below"
+help = "Albums whose cover is smaller than this (its shorter side) are listed under Low resolution."
+default = 500
+min = 50
+max = 5000
+step = 50
+unit = "px"
+
+[[settings]]
+key = "resize_max_px"
+type = "number"
+label = "Resize to"
+help = "The longest side of embedded covers after Resize; pictures already this size or smaller are left alone."
+default = 1000
+min = 100
+max = 5000
+step = 50
+unit = "px"
+
+[[settings]]
+key = "jpeg_quality"
+type = "number"
+label = "JPEG quality"
+help = "Quality of the JPEG images Resize writes."
+default = 90
+min = 50
+max = 100
+step = 1
+
+[[settings]]
+key = "confirm_mb"
+type = "number"
+label = "Ask before adding more than"
+help = "Embedding a cover in many tracks makes every file bigger. Above this total you're asked first."
+default = 20
+min = 1
+max = 1000
+step = 1
+unit = "MB"

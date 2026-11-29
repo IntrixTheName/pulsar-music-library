@@ -1,0 +1,51 @@
+# Library Manager — official Pulsar module (built from modules/library-manager/src).
+# Organize moves library files to where a path template says, and Inbox brings
+# new files into the library. Neither runs on its own: each run is previewed
+# and confirmed, and the rules are enforced by Pulsar's core, not this module.
+
+id = "library-manager"
+name = "Library Manager"
+version = "1.0.0"
+author = "Pulsar"
+description = "Organize your music files into folders from their tags, and triage new files from an Inbox folder into the library. Nothing moves until you ask."
+api = 1
+min_pulsar = "0.5.0"
+main = "main.js"
+
+[[settings]]
+key = "template"
+type = "text"
+label = "Path template"
+help = "Where files go, relative to their watched folder, for both Organize and Inbox. {field} is a field's id or its name in Settings › Library › Tags; {field|default} uses the default when the field is empty, such as {Grouping|_Ungrouped}. [ ] marks a part that disappears when a field in it is empty. / separates folders. The extension is added for you."
+default = "{albumartist}/{album}/[{disc}-]{track} {title}"
+
+[[settings]]
+key = "strip_on"
+type = "boolean"
+label = "Strip junk tags on import"
+help = "Remove the tags in the list below from the imported copy of each file. The list is applied whether or not the file is converted."
+default = true
+
+[[settings]]
+key = "strip_list"
+type = "text"
+label = "Junk tags"
+help = "Comma-separated tag keys to remove on import. ffmpeg leaves major_brand, minor_version and compatible_brands behind when it converts from M4A. A key Pulsar can't remove, such as TSSE, is refused when you preview."
+default = "major_brand, minor_version, compatible_brands"
+
+[[settings]]
+key = "ffmpeg_path"
+type = "text"
+label = "ffmpeg"
+help = "Full path of ffmpeg.exe, needed to convert formats on import, whether with a preset or Custom…. Pulsar doesn't include ffmpeg; download it from ffmpeg.org. Importing a file in its own format works without it."
+default = ""
+
+[[settings]]
+key = "threads"
+type = "number"
+label = "Parallel conversions"
+help = "How many files are converted at once on import. 0: one less than the number of CPU cores."
+default = 0
+min = 0
+max = 32
+step = 1

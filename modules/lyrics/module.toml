@@ -1,0 +1,65 @@
+# Lyrics — official Pulsar module (built from modules/lyrics/src).
+# View and edit lyrics, sync them line by line while the song plays, keep
+# several versions per track (MP3: language + description) and import or
+# export .lrc files.
+
+id = "lyrics"
+name = "Lyrics"
+version = "1.0.0"
+author = "Pulsar"
+description = "View and edit lyrics, sync them line by line while the song plays, keep several versions, and import or export .lrc files."
+api = 1
+min_pulsar = "0.5.0"
+main = "main.js"
+
+[[settings]]
+key = "follow_playing"
+type = "boolean"
+label = "Follow the playing track"
+help = "Open the editor on whatever is playing. You can also right-click any track and choose Edit lyrics…"
+default = true
+
+[[settings]]
+key = "skip_blank_lines"
+type = "boolean"
+label = "Auto-skip blank lines"
+help = "In the Sync tool, the cursor passes over blank lines that have no time. They are saved as section breaks. Turn off to give a blank line its own time, for example at a long instrumental break. The Sync tab has the same checkbox."
+default = true
+
+[[settings]]
+key = "stamp_key"
+type = "choice"
+label = "Stamp key"
+help = "In the Sync tool, this key gives the line at the cursor the current time and moves to the next line."
+default = "space"
+options = [
+  { value = "space", label = "Space" },
+  { value = "enter", label = "Enter" },
+  { value = "j", label = "J" },
+  { value = "f8", label = "F8" },
+]
+
+[[settings]]
+key = "nudge_ms"
+type = "number"
+label = "Nudge step"
+help = "How far the − / + buttons and the [ / ] keys move a line."
+default = 100
+min = 10
+max = 1000
+step = 10
+unit = "ms"
+
+[[settings]]
+key = "default_language"
+type = "text"
+label = "Language for new versions"
+help = "A three-letter code such as eng, jpn or deu, stored with each version in MP3 files."
+default = "eng"
+
+[[settings]]
+key = "mirror_lrc"
+type = "boolean"
+label = "Also save synced lyrics as text"
+help = "Some players only read unsynchronized lyrics. With this on, saving also writes each synced version as LRC text into the unsynchronized lyrics (MP3 files)."
+default = false

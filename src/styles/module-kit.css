@@ -1,0 +1,311 @@
+/* ==========================================================================
+   Module kit (v0.4): stable classes for module UIs.
+
+   Modules draw plain DOM inside Pulsar's window. These classes look like
+   Pulsar's own controls and follow the theme and accent color; unlike the
+   app's internal class names they are part of the module API and keep their
+   names (docs/modules/styling.md). Everything here starts with `pulsar-`.
+   ========================================================================== */
+
+/* `hidden` always hides kit elements, whatever their display type. */
+[class^="pulsar-"][hidden],
+[class*=" pulsar-"][hidden] {
+  display: none !important;
+}
+
+/* ---- Layout ---------------------------------------------------------------- */
+
+/* A full-height column: toolbar(s) on top, a scrolling body below. */
+.pulsar-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  color: var(--text);
+  background: var(--bg-panel-alt);
+}
+.pulsar-panel--sidebar {
+  background: var(--bg-panel);
+}
+.pulsar-toolbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-4);
+  height: var(--toolbar-height);
+  padding: 0 var(--space-5);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.pulsar-toolbar .pulsar-spacer {
+  flex: 1;
+}
+.pulsar-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.pulsar-section-header {
+  padding: var(--space-4) var(--space-5) var(--space-2);
+  color: var(--text-faint);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.pulsar-empty {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: var(--space-7);
+  color: var(--text-faint);
+  text-align: center;
+}
+.pulsar-muted {
+  color: var(--text-muted);
+}
+.pulsar-faint {
+  color: var(--text-faint);
+}
+.pulsar-error {
+  color: var(--danger);
+}
+.pulsar-badge {
+  display: inline-block;
+  min-width: 18px;
+  padding: 0 var(--space-3);
+  border-radius: 9px;
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+  line-height: 16px;
+  text-align: center;
+}
+.pulsar-badge--accent {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.pulsar-badge--danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+/* ---- Buttons ----------------------------------------------------------------- */
+
+.pulsar-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 28px;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+}
+.pulsar-button:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+.pulsar-button--primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+.pulsar-button--primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+.pulsar-button--danger {
+  border-color: var(--danger);
+  color: var(--danger);
+  font-weight: 600;
+}
+.pulsar-button--danger:hover:not(:disabled) {
+  background: var(--danger-soft);
+}
+.pulsar-button--small {
+  height: 22px;
+  padding: 0 var(--space-4);
+  font-size: var(--font-size-xs);
+}
+/* Square button holding an icon (16-20 px SVG with currentColor). */
+.pulsar-icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-muted);
+}
+.pulsar-icon-button:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+.pulsar-icon-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---- Inputs ------------------------------------------------------------------- */
+
+.pulsar-input,
+.pulsar-select,
+.pulsar-textarea {
+  height: 24px;
+  min-width: 0;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  color: var(--text);
+  font: inherit;
+}
+.pulsar-textarea {
+  height: auto;
+  min-height: 72px;
+  padding: var(--space-3);
+  resize: vertical;
+  user-select: text;
+}
+.pulsar-input:focus,
+.pulsar-select:focus,
+.pulsar-textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+.pulsar-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.pulsar-checkbox input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+/* A row of exclusive choices; mark the chosen button `is-active`. */
+.pulsar-segmented {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.pulsar-segmented button {
+  height: 24px;
+  padding: 0 var(--space-5);
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: var(--font-size-sm);
+}
+.pulsar-segmented button + button {
+  border-left: 1px solid var(--border);
+}
+.pulsar-segmented button.is-active {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+/* Tabs like the right sidebar's; mark the chosen tab `is-active`. */
+.pulsar-tabs {
+  display: flex;
+  flex: none;
+  gap: var(--space-1);
+  height: var(--toolbar-height);
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+.pulsar-tabs button {
+  padding: 0 var(--space-4);
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  white-space: nowrap;
+}
+.pulsar-tabs button:hover {
+  color: var(--text);
+}
+.pulsar-tabs button.is-active {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+/* ---- Lists and tables ------------------------------------------------------------ */
+
+/* Clickable rows; mark rows `is-selected`, `is-playing` or `is-dimmed`. */
+.pulsar-list {
+  margin: 0;
+  padding: var(--space-2) 0;
+  list-style: none;
+}
+.pulsar-list > li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 26px;
+  padding: 0 var(--space-5);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pulsar-list > li:hover {
+  background: var(--bg-hover);
+}
+.pulsar-list > li.is-selected,
+.pulsar-table tbody tr.is-selected {
+  background: var(--bg-selected);
+}
+.pulsar-list > li.is-playing,
+.pulsar-table tbody tr.is-playing {
+  color: var(--playing);
+}
+.pulsar-list > li.is-dimmed,
+.pulsar-table tbody tr.is-dimmed {
+  color: var(--text-faint);
+}
+
+/* A dense data table with a sticky header. */
+.pulsar-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+.pulsar-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: var(--header-height);
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-panel);
+  color: var(--text-muted);
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+.pulsar-table td {
+  height: 24px;
+  max-width: 0;
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pulsar-table tbody tr:hover {
+  background: var(--bg-hover);
+}
+.pulsar-table .is-number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

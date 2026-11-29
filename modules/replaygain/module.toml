@@ -1,0 +1,23 @@
+# ReplayGain — official Pulsar module (built from modules/replaygain/src).
+# Measures loudness with Pulsar's own decoders and writes ReplayGain tags, so
+# playback levels no longer depend on another tool. Tags only: the audio never
+# changes.
+
+id = "replaygain"
+name = "ReplayGain"
+version = "1.0.0"
+author = "Pulsar"
+description = "Measure the loudness of your tracks and albums and write ReplayGain tags, previewing old and new values first. Tags only: the audio never changes."
+api = 1
+min_pulsar = "0.5.0"
+main = "main.js"
+
+[[settings]]
+key = "threads"
+type = "number"
+label = "Parallel measurements"
+help = "How many files are measured at once. 0: one less than the number of CPU cores."
+default = 0
+min = 0
+max = 32
+step = 1

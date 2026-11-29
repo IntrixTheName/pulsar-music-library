@@ -1,0 +1,31 @@
+/* Design tokens: spacing, typography, sizes. Colors live in themes/*.css. */
+
+:root {
+  --font-ui: "Segoe UI Variable Text", "Segoe UI", "Inter", "Noto Sans", "Ubuntu", "Cantarell",
+    system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", "JetBrains Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-md: 13px;
+  --font-size-lg: 15px;
+  --font-size-xl: 18px;
+
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 6px;
+  --space-4: 8px;
+  --space-5: 12px;
+  --space-6: 16px;
+  --space-7: 24px;
+
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 8px;
+
+  --toolbar-height: 36px;
+  --header-height: 24px;
+  --statusbar-height: 22px;
+
+  --transition-fast: 80ms ease-out;
+}

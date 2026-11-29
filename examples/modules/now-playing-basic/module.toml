@@ -1,0 +1,32 @@
+# Now Playing (basic) — a reference module for Pulsar's module API (a nav-bar view).
+# The first, plain-JavaScript version of the player view; the official Now
+# Playing module that ships with Pulsar grew out of it.
+# Install: copy this folder into Pulsar's modules folder
+# (Settings › General › Modules › Open modules folder), then Reload modules.
+
+id = "now-playing-basic"
+name = "Now Playing (basic)"
+version = "0.1.1"
+author = "Pulsar"
+description = "A large player view: artwork over a blurred backdrop, the playing track, and a panel with the queue, lyrics or comment."
+api = 1
+main = "main.js"
+
+[[settings]]
+key = "default_panel"
+type = "choice"
+label = "Panel"
+help = "What the panel beside the artwork shows when the view opens."
+default = "queue"
+options = [
+  { value = "queue", label = "Up next" },
+  { value = "lyrics", label = "Lyrics" },
+  { value = "comment", label = "Comment" },
+]
+
+[[settings]]
+key = "backdrop"
+type = "boolean"
+label = "Blurred artwork backdrop"
+help = "Fill the view with a blurred copy of the artwork. Turn off for a plain background."
+default = true

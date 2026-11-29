@@ -1,0 +1,37 @@
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-app: #121316;
+  --bg-panel: #17181c;
+  --bg-panel-alt: #1c1d22;
+  --bg-elevated: #23252b;
+  --bg-input: #0f1013;
+  --bg-hover: #23252c;
+  --bg-selected: color-mix(in srgb, var(--accent) 26%, var(--bg-panel));
+  --bg-selected-strong: color-mix(in srgb, var(--accent) 38%, var(--bg-panel));
+  --bg-album-row: #1e2026;
+
+  --border: #2a2c33;
+  --border-strong: #3a3d46;
+  --divider: #0c0d0f;
+  --divider-hover: var(--accent);
+
+  --text: #e3e5ea;
+  --text-muted: #9a9ea8;
+  --text-faint: #6c707a;
+  /* Set from the accent's luminance at runtime (useSettings.applyAccent). */
+  --text-on-accent: #ffffff;
+
+  --accent: #8b5cf6;
+  --accent-hover: color-mix(in srgb, var(--accent) 80%, white);
+  --accent-soft: color-mix(in srgb, var(--accent) 18%, transparent);
+  /* The accent as text on panel backgrounds. */
+  --accent-text: color-mix(in srgb, var(--accent) 75%, white);
+  --playing: color-mix(in srgb, var(--accent) 65%, white);
+  --danger: #ff6b6b;
+  --danger-soft: rgba(255, 107, 107, 0.14);
+
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --scrollbar-thumb: #34363e;
+  --scrollbar-thumb-hover: #474a54;
+}

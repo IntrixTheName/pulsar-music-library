@@ -1,0 +1,1 @@
+SQLite is compiled into Pulsar on every platform, through the libsqlite3-sys crate. Its authors dedicate it to the public domain, so no license applies. See https://sqlite.org/copyright.html.

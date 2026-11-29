@@ -1,0 +1,36 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+.claude/*
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local secrets and databases
+.env*
+*.db
+
+# Official modules, built by scripts/build-modules.mjs
+/build/
+
+# Planning documents for local development (document-driven-development skill); not published
+/intent.md
+/plan.md
+/spec.md

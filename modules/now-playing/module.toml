@@ -1,0 +1,111 @@
+# Now Playing — official Pulsar module (built from modules/now-playing/src).
+# A large player view with several layouts, chosen from the View menu at the
+# top: Album Art, Karaoke, Detail, Jukebox and Queue, plus custom views you
+# write yourself (see docs/modules/now-playing.md).
+
+id = "now-playing"
+name = "Now Playing"
+version = "1.1.0"
+author = "Pulsar"
+description = "A large player view: album art, karaoke lyrics that follow the song, a track detail dashboard, a turntable of the queue, or a queue with artwork."
+api = 1
+min_pulsar = "0.5.0"
+main = "main.js"
+
+[[settings]]
+key = "default_view"
+section = "General"
+type = "choice"
+label = "View"
+help = "The layout the player opens with. You can switch at any time from the View menu at the top of the player."
+default = "album-art"
+options = [
+  { value = "album-art", label = "Album Art" },
+  { value = "karaoke", label = "Karaoke" },
+  { value = "detail", label = "Detail" },
+  { value = "jukebox", label = "Jukebox" },
+  { value = "queue", label = "Queue" },
+]
+
+[[settings]]
+key = "show_queue"
+section = "General"
+type = "boolean"
+label = "Queue on the right"
+help = "Keep the play queue in the right sidebar while the player is open. Turn off to give the player the whole window; Detail then shows an Up next card instead."
+default = true
+
+[[settings]]
+key = "backdrop"
+section = "General"
+type = "boolean"
+label = "Blurred artwork backdrop"
+help = "Fill the player with a blurred copy of the artwork. Turn off for a plain background. The Queue view has its own setting."
+default = true
+
+[[settings]]
+key = "album_art_info"
+section = "Album Art"
+type = "boolean"
+label = "Track info and controls"
+help = "Show the compact bar with the track, progress and buttons under the artwork. Turn off to show only the artwork; the playback bar at the bottom of the window stays."
+default = true
+
+[[settings]]
+key = "lyrics_mode"
+section = "Karaoke"
+type = "choice"
+label = "Lyrics"
+help = "Synced lyrics highlight the current line and follow the song; click a line to jump there. The Karaoke view has the same choice."
+default = "synced-fallback"
+options = [
+  { value = "synced-fallback", label = "Synced, else unsynced" },
+  { value = "synced", label = "Synced only" },
+  { value = "unsynced", label = "Unsynced only" },
+]
+
+[[settings]]
+key = "detail_up_next"
+section = "Detail"
+type = "boolean"
+label = "Up next card"
+help = "When the queue sidebar is hidden, list the next tracks as a fourth card."
+default = true
+
+[[settings]]
+key = "jukebox_side"
+section = "Jukebox"
+type = "number"
+label = "Covers"
+help = "How many covers the Jukebox disc shows before and after the playing track."
+default = 4
+min = 1
+max = 8
+step = 1
+
+[[settings]]
+key = "jukebox_album_runs"
+section = "Jukebox"
+type = "boolean"
+label = "One cover per album run"
+help = "On the Jukebox disc, show consecutive tracks from the same album as one cover."
+default = false
+
+[[settings]]
+key = "queue_backdrop"
+section = "Queue"
+type = "boolean"
+label = "Blurred artwork backdrop"
+help = "Use the blurred artwork behind the Queue view too. Off keeps a plain background, which makes the rows easier to read."
+default = false
+
+[[settings]]
+key = "queue_count"
+section = "Queue"
+type = "number"
+label = "Length"
+help = "How many upcoming tracks the Queue view lists."
+default = 50
+min = 5
+max = 500
+step = 5

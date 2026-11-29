@@ -1,0 +1,60 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Pulsar",
+  "version": "../package.json",
+  "identifier": "pulsar-music-library",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Pulsar",
+        "width": 1400,
+        "height": 900,
+        "minWidth": 800,
+        "minHeight": 500,
+        "visible": false,
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": {
+        "default-src": "'self'",
+        "script-src": "'self' module: http://module.localhost",
+        "style-src": "'self' 'unsafe-inline'",
+        "img-src": "'self' art: http://art.localhost module: http://module.localhost data: blob:",
+        "font-src": "'self' module: http://module.localhost data:",
+        "connect-src": "'self' ipc: http://ipc.localhost module: http://module.localhost art: http://art.localhost",
+        "media-src": "'self' art: http://art.localhost module: http://module.localhost blob:",
+        "object-src": "'none'",
+        "base-uri": "'none'",
+        "form-action": "'none'",
+        "frame-src": "'none'"
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["deb", "rpm", "nsis", "msi"],
+    "publisher": "Pulsar",
+    "license": "MPL-2.0",
+    "licenseFile": "../LICENSE",
+    "resources": {
+      "../build/modules/": "modules/",
+      "../LICENSE": "LICENSE",
+      "../THIRD-PARTY-NOTICES.txt": "THIRD-PARTY-NOTICES.txt"
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}

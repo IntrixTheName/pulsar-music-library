@@ -1,0 +1,50 @@
+# Listen Log — a reference module for Pulsar's module API (no UI).
+# Install: copy this folder into Pulsar's modules folder
+# (Settings › General › Modules › Open modules folder), then Reload modules.
+
+id = "listen-log"
+name = "Listen Log"
+version = "1.0.0"
+author = "Pulsar"
+description = "Keeps a private log of the tracks you listen to, in listens.jsonl in the module's data folder. Nothing leaves your computer."
+api = 1
+main = "main.js"
+
+[[settings]]
+key = "min_percent"
+type = "number"
+label = "Count after"
+help = "A track counts as a listen once you have heard this much of it."
+default = 50
+min = 1
+max = 100
+step = 5
+unit = "% of the track"
+
+[[settings]]
+key = "max_seconds"
+type = "number"
+label = "Or after"
+help = "Long tracks also count after this many seconds, even below the percentage."
+default = 240
+min = 30
+max = 3600
+step = 10
+unit = "seconds"
+
+[[settings]]
+key = "min_track_seconds"
+type = "number"
+label = "Ignore tracks under"
+help = "Very short tracks (intros, interludes) are never counted."
+default = 30
+min = 0
+max = 600
+unit = "seconds"
+
+[[settings]]
+key = "count_skips"
+type = "boolean"
+label = "Count skipped tracks that reached the threshold"
+help = "When off, only tracks that played to their end are counted."
+default = true

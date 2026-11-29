@@ -1,0 +1,73 @@
+[package]
+name = "pulsar-music-library"
+version = "0.5.0"
+description = "Pulsar — a dense, modular, power-user music player and library manager"
+authors = ["IntrixTheName"]
+license = "MPL-2.0"
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "pulsar_music_library_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# App framework
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+
+# Serialization / config
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+
+# Library subsystem
+rusqlite = { version = "0.32", features = ["bundled", "hooks"] }
+lofty = "0.22"
+walkdir = "2"
+rayon = "1"
+notify = "6"
+blake3 = "1"
+# Artwork Manager: image sizes, resizing and JPEG encoding (pure Rust); images
+# pasted or dropped into a module arrive as base64
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "gif", "webp", "bmp"] }
+base64 = "0.22"
+
+# Playlist module
+trash = "5"
+
+# Playback subsystem
+symphonia = { version = "0.5", features = ["all"] }
+# Opus decoding (symphonia has none): pure Rust, no C library
+rusty-opus = "1.0.2"
+# EBU R128 loudness for the ReplayGain module: pure Rust, no C library
+ebur128 = "0.1.11"
+cpal = "0.15"
+rtrb = "0.3"
+rubato = "0.15"
+souvlaki = "0.7"
+
+# Errors / logging
+thiserror = "1"
+log = "0.4"
+env_logger = "0.11"
+
+# Modules: "Install from zip…" (stored and deflate only, pure Rust)
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+# Opt-in update check: one HTTPS request to GitHub's latest release. rustls with
+# ring, and the operating system's certificate store (no bundled root list)
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "_ring", "json"] }
+rustls-native-certs = "0.8"
+
+# Tag writing: ReplaceFileW swaps a file in one step, keeping its metadata
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Storage_FileSystem"] }

@@ -1,0 +1,19 @@
+# Tag Editor — official Pulsar module (built from modules/tag-editor/src).
+# Edit the tags of the selected tracks (a Tags panel beside the queue, and a
+# full Track view), or of many tracks at once in a grid (Batch).
+
+id = "tag-editor"
+name = "Tag Editor"
+version = "1.0.0"
+author = "Pulsar"
+description = "Edit tags of the selected tracks in a panel beside the queue, of many tracks at once in a grid, or move values between tag keys. Every save can be undone."
+api = 1
+min_pulsar = "0.5.0"
+main = "main.js"
+
+[[settings]]
+key = "track_panel"
+type = "boolean"
+label = "Tags tab beside the queue"
+help = "Show the Track editor as a Tags tab in the right sidebar of the Library and Playlists, for the tracks you select."
+default = true
