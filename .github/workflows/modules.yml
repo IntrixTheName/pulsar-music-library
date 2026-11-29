@@ -1,0 +1,47 @@
+name: 'modules'
+
+# Publishes the official modules whose version changed to the "Modules" release,
+# moving the versions they replace to "Modules - Archive" (the newest 3 of each).
+# Neither release is ever GitHub's latest release, so Pulsar's update check keeps
+# pointing at the newest Pulsar release. Run by hand from the Actions tab, from
+# the branch whose modules should be published. See scripts/publish-modules.mjs.
+
+on:
+  workflow_dispatch:
+
+concurrency:                  # one publish at a time: both runs would edit the same releases
+  group: publish-modules
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish-modules:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: setup node
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: 'npm'
+
+      - name: install frontend dependencies
+        run: npm ci
+
+      # The same checks as a pull request, limited to the modules.
+      - name: check and build modules
+        run: |
+          npx tsc -p modules
+          npm run build:modules
+          npm run test:modules
+
+      - name: publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          KEEP: 3
+        run: node scripts/publish-modules.mjs

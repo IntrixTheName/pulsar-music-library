@@ -1,0 +1,136 @@
+name: 'publish'
+
+on:
+  workflow_dispatch:          # run by hand from the Actions tab: it builds the draft release for package.json's version
+
+concurrency:                  # two runs for the same branch won't race to upload to the same release
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish-tauri:
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          #- platform: 'macos-latest' # for Arm based macs (M1 and above).
+          #  args: '--target aarch64-apple-darwin'
+          #- platform: 'macos-latest' # for Intel based macs.
+          #  args: '--target x86_64-apple-darwin'
+          - platform: 'ubuntu-22.04'   # produces .deb (Debian/Ubuntu), .rpm (Fedora)
+            args: ''
+          - platform: 'windows-latest'
+            args: ''
+
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: install dependencies (ubuntu only)
+        if: startsWith(matrix.platform, 'ubuntu')
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf xdg-utils \
+            libasound2-dev libdbus-1-dev pkg-config
+
+      - name: setup node
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: 'npm'
+
+      - name: install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+
+      - name: install frontend dependencies
+        run: npm ci
+
+      # One platform is enough: both ship the same file.
+      - name: check that the third-party notices are up to date
+        if: startsWith(matrix.platform, 'windows')
+        run: node scripts/license-report.mjs --check
+
+      # The release page's text is docs/releases/v<version>.md, which explains
+      # that the installers are unsigned and how to check SHA256SUMS.txt. Only
+      # the first job to create the draft release sets it.
+      - name: read the release notes
+        id: notes
+        shell: bash
+        run: |
+          version=$(node -p "require('./package.json').version")
+          file="docs/releases/v$version.md"
+          if [ -f "$file" ]; then
+            body=$(cat "$file")
+          else
+            echo "::warning::$file is missing, so the release page has no notes"
+            body='See the assets to download this version and install. The installers are not code signed; check them against SHA256SUMS.txt.'
+          fi
+          printf 'body<<PULSAR_RELEASE_NOTES\n%s\nPULSAR_RELEASE_NOTES\n' "$body" >> "$GITHUB_OUTPUT"
+
+      - uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: app-v__VERSION__ # the action replaces __VERSION__ with the app version.
+          releaseName: 'Pulsar v__VERSION__'
+          releaseBody: ${{ steps.notes.outputs.body }}
+          releaseDraft: true
+          prerelease: false
+          args: ${{ matrix.args }}
+
+  # pulsar.d.ts, the module API's types, for module authors. The official
+  # modules are in the installers; their zips, for a module fix between
+  # Pulsar releases, are on the Modules release (modules.yml).
+  publish-types:
+    needs: publish-tauri
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: attach to the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          gh release upload "app-v$version" examples/modules/pulsar.d.ts --clobber
+
+  # SHA256SUMS.txt over every file on the release, so a download can be checked
+  # (docs/getting-started). The installers aren't code signed, so this is the
+  # only check people have. Runs last, after every asset is uploaded.
+  publish-checksums:
+    needs: [publish-tauri, publish-types]
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: checksum the release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          mkdir -p assets
+          gh release download "app-v$version" --dir assets --clobber
+          rm -f assets/SHA256SUMS.txt
+          (cd assets && sha256sum -- * > ../SHA256SUMS.txt)
+          cat SHA256SUMS.txt
+          gh release upload "app-v$version" SHA256SUMS.txt --clobber
