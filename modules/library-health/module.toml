@@ -10,7 +10,7 @@ version = "1.1.0"
 author = "Pulsar"
 description = "Finds tag inconsistencies, missing artwork and ReplayGain, likely duplicates and scan problems, and runs reports you define. Quick Resolve fixes spelling variants and mixed tags."
 api = 1
-min_pulsar = "0.5.0"
+min_pulsar = "1.0.0"
 main = "main.js"
 
 [[settings]]

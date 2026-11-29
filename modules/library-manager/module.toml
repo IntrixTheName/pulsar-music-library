@@ -9,7 +9,7 @@ version = "1.0.0"
 author = "Pulsar"
 description = "Organize your music files into folders from their tags, and triage new files from an Inbox folder into the library. Nothing moves until you ask."
 api = 1
-min_pulsar = "0.5.0"
+min_pulsar = "1.0.0"
 main = "main.js"
 
 [[settings]]

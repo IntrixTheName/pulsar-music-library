@@ -62,7 +62,7 @@ Choose **Reload modules**, tick **On** next to Hello Pulsar, and play something.
 | `author` | | Shown in the module list. |
 | `description` | | One or two sentences; shown in the module list and as the overview of its Settings group. |
 | `api` | yes | The module API version the module is written for. This document describes `1`. A module asking for a newer API than Pulsar has is listed as "Needs a newer Pulsar" and can't be turned on. |
-| `min_pulsar` | | The oldest Pulsar version the module runs on, e.g. `"0.5.0"`. API 1 gains methods in new Pulsar versions without a new `api` number, so set this when you use something newer than your oldest supported Pulsar. An older Pulsar lists the module as "Needs a newer Pulsar" and Install from zip refuses it. Pulsar 0.4 and earlier ignore it. |
+| `min_pulsar` | | The oldest Pulsar version the module runs on, e.g. `"1.0.0"`. API 1 gains methods in new Pulsar versions without a new `api` number, so set this when you use something newer than your oldest supported Pulsar. An older Pulsar lists the module as "Needs a newer Pulsar" and Install from zip refuses it. |
 | `main` | | The entry point, relative to the folder. Default `main.js`. Must be a `.js` or `.mjs` file inside the folder. |
 | `[[settings]]` | | Settings fields, see below. |
 
@@ -461,7 +461,7 @@ Files are limited to 64 MB. Writes are logged with the module's id.
 | `favorites.changed` | `{ added, removed }` | Tracks became or stopped being favorites, from any cause (stars, tag writes, scans, a new favorites tag). |
 | `jobs.changed` | `JobInfo` | One of **this module's** jobs progressed or ended. |
 | `library.selection_changed` | `{ trackIds, source }` | What `ui.getSelection()` returns changed (selection, playlist or view; sent at most every 120 ms). |
-| `playlists.changed` **(0.5)** | `{}` | What `playlists.list()` returns may have changed: a playlist or folder was added, renamed, moved, converted or deleted, the playlist folder was re-read, or another one was chosen. Not sent when only a playlist's tracks change. |
+| `playlists.changed` | `{}` | What `playlists.list()` returns may have changed: a playlist or folder was added, renamed, moved, converted or deleted, the playlist folder was re-read, or another one was chosen. Not sent when only a playlist's tracks change. |
 
 For scrobbling-style rules, use `playback.track_finished`: e.g. "counts when `playedMs` ≥ half of `durationMs` or ≥ 4 minutes" (the Listen Log example).
 
@@ -541,7 +541,7 @@ A **request** is `{ rootId, profileId, items, playlists?, playlistPrefix?, playl
 - `items`: `{ trackId, path, recipe }[]`. `path` is relative to the root with `/`, **without extension** (it comes from the format). Every part is checked: no `..` or absolute paths, nothing Windows/FAT/exFAT refuses (`<>:"|?*`, trailing dots or spaces, `CON`…), at most 255 characters per part and 260 for the whole path. `recipe`: `{ format?, tags?, lyrics?, artwork? }`: a preset id (default `copy`), fields to change on the copy (as [`writeTags`](#writing-standard-fields)), keep lyrics (default true), artwork `{ mode: "keep" | "strip" }` or `{ mode: "resize", maxSize, quality }`.
 - `playlists`: `{ path, title, trackIds }[]`, written as `<path>.m3u8` with the paths of those tracks (among `items`) relative to it.
 - `playlistPrefix` (additive): put before each playlist entry, for a player that needs its own paths. Each entry is then the prefix plus the track's path from the root (not from the playlist), joined with `/`, or `\` if the prefix only uses that; a trailing separator is dropped. Refused if it holds a line break or control character. Empty or left out: relative entries.
-- `playlistCut` **(0.5)**: with a prefix, leave out this many folders from the front of each track's path before the prefix is put on (`Top/Album/01 Title.mp3` with 1: prefix + `Album/01 Title.mp3`). The file name always stays. Ignored without a prefix. Default 0.
+- `playlistCut`: with a prefix, leave out this many folders from the front of each track's path before the prefix is put on (`Top/Album/01 Title.mp3` with 1: prefix + `Album/01 Title.mp3`). The file name always stays. Ignored without a prefix. Default 0.
 - `profileId` names the owner: several profiles may share a root, each managing only the files it wrote.
 
 **Reconcile.** `.pulsar-sync/state.json` in the root records each file a profile wrote (source path, size and modification time; a hash of the recipe; the copy's size and time). The plan compares the request with it: `add` (new), `update` (source or recipe changed, missing or changed at the destination), `unchanged`, `remove` (files of this profile no longer requested), and `conflicts`: items not written because two land on one path (letter case ignored), a file Pulsar didn't write (or another profile's) is in the way, the path is too long or invalid, or the source is gone. `firstSync` is true when the profile never wrote there; `bytes` estimates what is written; `playlistExample` is the first entry of the first playlist that has any, as it will be written. A removal deletes only a file still exactly as written (else it is left and reported in `kept`), then empty folders up to the root.
@@ -647,7 +647,7 @@ Draws extra content in the module's Settings group, below the fields declared in
 | Member | |
 |---|---|
 | `pulsar.apiVersion` | `1`. |
-| `pulsar.pulsarVersion` | Pulsar's version, e.g. `"0.5.0"`. |
+| `pulsar.pulsarVersion` | Pulsar's version, e.g. `"1.0.0"`. |
 | `pulsar.module` | `{ id, name, version, folder }` from the manifest (`folder` = the module folder's absolute path). |
 | `pulsar.log.info/warn/error(...)` | `console` output prefixed with `[module <id>]`. |
 

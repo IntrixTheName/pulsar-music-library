@@ -9,7 +9,7 @@ version = "1.0.0"
 author = "Pulsar"
 description = "View and edit lyrics, sync them line by line while the song plays, keep several versions, and import or export .lrc files."
 api = 1
-min_pulsar = "0.5.0"
+min_pulsar = "1.0.0"
 main = "main.js"
 
 [[settings]]

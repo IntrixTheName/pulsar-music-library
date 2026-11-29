@@ -688,7 +688,7 @@ export interface SyncRequest {
    */
   playlistPrefix?: string;
   /**
-   * Pulsar 0.5. With a prefix: leave out this many folders from the front of each track's path
+   * With a prefix: leave out this many folders from the front of each track's path
    * before the prefix is put on (the file name always stays). Ignored without a prefix. Default 0.
    */
   playlistCut?: number;
@@ -977,7 +977,7 @@ export interface PulsarEvents {
   /** The selection `ui.getSelection` returns changed. */
   "library.selection_changed": Selection;
   /**
-   * Pulsar 0.5. What `playlists.list()` returns may have changed: a playlist
+   * What `playlists.list()` returns may have changed: a playlist
    * or folder was added, renamed, moved, converted or deleted, the folder was
    * re-read, or another playlist folder was chosen. Not sent when only a
    * playlist's tracks change.

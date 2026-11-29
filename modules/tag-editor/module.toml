@@ -8,7 +8,7 @@ version = "1.0.0"
 author = "Pulsar"
 description = "Edit tags of the selected tracks in a panel beside the queue, of many tracks at once in a grid, or move values between tag keys. Every save can be undone."
 api = 1
-min_pulsar = "0.5.0"
+min_pulsar = "1.0.0"
 main = "main.js"
 
 [[settings]]

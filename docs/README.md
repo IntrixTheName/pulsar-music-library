@@ -1,6 +1,6 @@
 # Pulsar documentation
 
-Pulsar is a desktop music player and library manager for Windows and Linux. These pages describe the app **as it currently works** (v0.5 in development). When the app changes, the documentation changes with it.
+Pulsar is a desktop music player and library manager for Windows and Linux. These pages describe the app **as it currently works** (v1.0). When the app changes, the documentation changes with it.
 
 ## Where to start
 
@@ -58,7 +58,7 @@ Official modules that ship with Pulsar ([Now Playing](modules/now-playing.md), [
 
 ## Releases
 
-- [v0.5.0 release notes](releases/v0.5.0.md) (draft): what's new, and updating from 0.4
+- [v1.0.0 release notes](releases/v1.0.0.md): what's new in the first public release
 
 ## Terms used in these pages
 

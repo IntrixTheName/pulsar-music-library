@@ -10,7 +10,7 @@ version = "1.0.0"
 author = "Pulsar"
 description = "Keep copies of your library, or parts of it, in other folders: converted, re-tagged and organized per profile. One-way: Pulsar is the source."
 api = 1
-min_pulsar = "0.5.0"
+min_pulsar = "1.0.0"
 main = "main.js"
 
 [[settings]]

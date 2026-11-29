@@ -9,7 +9,7 @@ version = "1.1.0"
 author = "Pulsar"
 description = "A large player view: album art, karaoke lyrics that follow the song, a track detail dashboard, a turntable of the queue, or a queue with artwork."
 api = 1
-min_pulsar = "0.5.0"
+min_pulsar = "1.0.0"
 main = "main.js"
 
 [[settings]]
